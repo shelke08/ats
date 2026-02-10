@@ -1,0 +1,221 @@
+/** @import must precede all other statements */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * Tailwind CSS theme for AI Resume Analyzer
+   * Modern, minimal, and aesthetic design
+   * tailwind.config.ts expects the following color variables to be expressed as HSL values.
+   * A different format will require also updating the theme in tailwind.config.ts.
+  */
+  :root {
+    /* Soft gradient background - light blue to purple */
+    --background: 250 30% 97%;
+    --foreground: 250 20% 15%;
+
+    /* White cards with subtle elevation */
+    --card: 0 0% 100%;
+    --card-foreground: 250 20% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 250 20% 15%;
+
+    /* Muted indigo/violet for primary */
+    --primary: 260 71% 52%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - softer violet */
+    --secondary: 255 85% 55%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Muted colors for subtle accents */
+    --muted: 250 10% 88%;
+    --muted-foreground: 250 10% 40%;
+
+    /* Accent - teal */
+    --accent: 175 100% 42%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Success - soft green */
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+
+    /* Warning - soft orange */
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    /* Destructive - soft red */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 250 20% 90%;
+    --input: 250 20% 95%;
+    --ring: 260 71% 52%;
+
+    --radius: 1rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 250 30% 12%;
+    --foreground: 250 30% 95%;
+
+    --card: 250 25% 18%;
+    --card-foreground: 250 30% 95%;
+
+    --popover: 250 25% 18%;
+    --popover-foreground: 250 30% 95%;
+
+    --primary: 260 71% 62%;
+    --primary-foreground: 250 30% 12%;
+
+    --secondary: 255 85% 65%;
+    --secondary-foreground: 250 30% 12%;
+
+    --muted: 250 15% 35%;
+    --muted-foreground: 250 10% 70%;
+
+    --accent: 175 100% 52%;
+    --accent-foreground: 250 30% 12%;
+
+    --success: 142 71% 55%;
+    --success-foreground: 250 30% 12%;
+
+    --warning: 38 92% 60%;
+    --warning-foreground: 250 30% 12%;
+
+    --destructive: 0 84% 70%;
+    --destructive-foreground: 250 30% 12%;
+
+    --border: 250 25% 25%;
+    --input: 250 25% 22%;
+    --ring: 260 71% 62%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background: linear-gradient(
+      135deg,
+      hsl(250 30% 97%) 0%,
+      hsl(280 20% 95%) 100%
+    );
+  }
+
+  :where(p, span, li, h1, h2, h3, h4, h5, h6, a, button, label, td, th) {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  pre,
+  code {
+    overflow-x: auto;
+    white-space: pre;
+  }
+}
+
+@layer components {
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-lg hover:scale-105;
+  }
+
+  .button-primary {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90 transition-all duration-200 active:scale-95;
+  }
+
+  .success-badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full bg-green-100 text-green-700 text-sm font-medium;
+  }
+
+  .warning-badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full bg-orange-100 text-orange-700 text-sm font-medium;
+  }
+
+  .error-badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full bg-red-100 text-red-700 text-sm font-medium;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.animate-slide-up {
+  animation: slideInUp 0.6s ease-out;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.4s ease-out;
+}
